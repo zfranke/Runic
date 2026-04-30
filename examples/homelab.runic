@@ -1,0 +1,24 @@
+// Homelab maintenance rune.
+// Usage: runic plan examples/homelab.runic
+//        runic run  examples/homelab.runic
+
+rune homelab-update {
+  description "Pull latest images and restart services"
+
+  step "pull" {
+    run "docker pull jellyfin/jellyfin:latest"
+    run "docker pull portainer/portainer-ce:latest"
+  }
+
+  step "restart" {
+    depends_on "pull"
+    run "docker restart jellyfin"
+    run "docker restart portainer"
+  }
+
+  step "verify" {
+    depends_on "restart"
+    run "docker inspect --format={{.State.Running}} jellyfin"
+    run "docker inspect --format={{.State.Running}} portainer"
+  }
+}

@@ -1,0 +1,21 @@
+// Watch rune: tail a log file and react to patterns.
+// Usage: tail -f /var/log/app.log | runic watch examples/watch-logs.runic
+
+rune log-monitor {
+  description "React to log stream events"
+
+  watch stdin {
+    on contains "ERROR" {
+      run "echo [ALERT] Error detected — paging on-call"
+    }
+
+    on contains "WARN" {
+      run "echo [WARN] Warning seen"
+    }
+
+    on contains "OOM" {
+      run "echo [CRITICAL] Out of memory — restarting service"
+      run "systemctl restart myapp"
+    }
+  }
+}

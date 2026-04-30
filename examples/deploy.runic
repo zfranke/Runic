@@ -1,0 +1,21 @@
+// Action rune: build and deploy a container image.
+// Usage: runic plan examples/deploy.runic
+//        runic run  examples/deploy.runic
+
+rune deploy {
+  description "Build, tag, and push the app image"
+
+  step "test" {
+    run "go test ./..."
+  }
+
+  step "build" {
+    depends_on "test"
+    run "docker build -t myapp:latest ."
+  }
+
+  step "push" {
+    depends_on "build"
+    run "docker push myapp:latest"
+  }
+}

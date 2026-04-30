@@ -1,0 +1,4 @@
+// Function declarations are a planned feature.
+// This uses plain arithmetic to demonstrate current interpreter behavior.
+rune result: int = 5 * 4 * 3 * 2 * 1;
+evoke(result);
